@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.31">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Working with blockr</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+</style>
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">Working with blockr</h1>
+
+</header>
+
+
+<p>This guide walks you through building a complete data workflow in blockr. You’ll learn how to import data, transform it, create a visualization, and export the results.</p>
+<h2 id="the-workspace">The workspace</h2>
+<p>When you open blockr, you see a workspace where you can add and connect blocks. Each block performs a specific operation and shows a preview of its output.</p>
+<p>Blocks are organized into categories:</p>
+<ul>
+<li><strong>Input</strong> - Import Data</li>
+<li><strong>Transform</strong> - Filter, Select, Calculate, Aggregate, Sort, and more</li>
+<li><strong>Plot</strong> - ggplot, Theme, Facet, Grid</li>
+<li><strong>Output</strong> - Export Data</li>
+</ul>
+<h2 id="building-a-workflow-step-by-step">Building a workflow: Step by step</h2>
+<p>Let’s build a workflow that loads data, filters it, and creates a chart.</p>
+<h3 id="step-1-import-your-data">Step 1: Import your data</h3>
+<p>Add an <strong>Import Data</strong> block to load your dataset. You can:</p>
+<ul>
+<li><strong>From Browser</strong> - Upload a file from your computer</li>
+<li><strong>From Server</strong> - Browse files on a server (if configured)</li>
+<li><strong>From URL</strong> - Load data from a web address</li>
+</ul>
+<p>blockr automatically detects the file format and shows a preview of the data.</p>
+<p>Supported formats: CSV, Excel, SPSS, SAS, Stata, Parquet, Feather.</p>
+<h3 id="step-2-filter-the-data">Step 2: Filter the data</h3>
+<p>Add a <strong>Filter Rows</strong> block and connect it to your data. This block lets you keep only the rows you need.</p>
+<p>Use the dropdowns to:</p>
+<ol type="1">
+<li>Select a column</li>
+<li>Choose a comparison (equals, greater than, contains, etc.)</li>
+<li>Pick the value(s) to filter by</li>
+</ol>
+<p>For example, to keep only rows where <code>cyl</code> equals 4:</p>
+<ul>
+<li>Column: <code>cyl</code></li>
+<li>Comparison: <code>equals</code></li>
+<li>Value: <code>4</code></li>
+</ul>
+<p>The preview updates immediately to show the filtered data.</p>
+<p>For more complex filters with AND/OR logic, use <strong>Filter (Advanced)</strong> instead.</p>
+<h3 id="step-3-select-columns">Step 3: Select columns</h3>
+<p>Add a <strong>Select Columns</strong> block to choose which columns to keep.</p>
+<p>Drag columns to reorder them. Toggle “Remove duplicates” to keep only unique rows.</p>
+<h3 id="step-4-create-a-visualization">Step 4: Create a visualization</h3>
+<p>Add a <strong>ggplot</strong> block to create a chart.</p>
+<ol type="1">
+<li>Choose a chart type: point (scatter), bar, line, boxplot, histogram, etc.</li>
+<li>Map columns to aesthetics:
+<ul>
+<li><strong>x</strong> - Column for the horizontal axis</li>
+<li><strong>y</strong> - Column for the vertical axis (not needed for histogram)</li>
+<li><strong>color</strong> - Color points/bars by a column</li>
+<li><strong>size</strong> - Size points by a column</li>
+</ul></li>
+</ol>
+<p>The chart updates as you make selections.</p>
+<h3 id="step-5-export-results">Step 5: Export results</h3>
+<p>Add an <strong>Export Data</strong> block to save your results.</p>
+<p>Choose a format:</p>
+<ul>
+<li><strong>CSV</strong> - For spreadsheets and other tools</li>
+<li><strong>Excel</strong> - With support for multiple sheets</li>
+<li><strong>Parquet</strong> - For large datasets</li>
+</ul>
+<p>Select <strong>To Browser</strong> to download the file, or <strong>To Server</strong> to save it to a configured location.</p>
+<h2 id="more-blocks">More blocks</h2>
+<h3 id="data-transformation">Data transformation</h3>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Block</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Filter Rows</td>
+<td>Keep rows matching specific values</td>
+</tr>
+<tr class="even">
+<td>Filter (Advanced)</td>
+<td>Filter with R expressions and AND/OR logic</td>
+</tr>
+<tr class="odd">
+<td>Select Columns</td>
+<td>Choose and reorder columns</td>
+</tr>
+<tr class="even">
+<td>Calculate Columns</td>
+<td>Create new columns using formulas</td>
+</tr>
+<tr class="odd">
+<td>Aggregate Data</td>
+<td>Calculate totals, averages, counts (no coding)</td>
+</tr>
+<tr class="even">
+<td>Aggregate (Advanced)</td>
+<td>Summarize with R expressions</td>
+</tr>
+<tr class="odd">
+<td>Sort Rows</td>
+<td>Order data by column values</td>
+</tr>
+<tr class="even">
+<td>Lookup &amp; Merge</td>
+<td>Combine tables by matching columns</td>
+</tr>
+<tr class="odd">
+<td>Stack Tables</td>
+<td>Combine tables vertically</td>
+</tr>
+<tr class="even">
+<td>Combine Side-by-Side</td>
+<td>Place tables next to each other</td>
+</tr>
+<tr class="odd">
+<td>Rename Columns</td>
+<td>Change column names</td>
+</tr>
+<tr class="even">
+<td>Pick Rows</td>
+<td>Select first N, last N, random sample, or min/max rows</td>
+</tr>
+<tr class="odd">
+<td>Unpivot (Wide to Long)</td>
+<td>Turn columns into rows</td>
+</tr>
+<tr class="even">
+<td>Pivot (Long to Wide)</td>
+<td>Turn rows into columns</td>
+</tr>
+<tr class="odd">
+<td>Split Column</td>
+<td>Separate one column into multiple</td>
+</tr>
+<tr class="even">
+<td>Combine Columns</td>
+<td>Merge columns into one</td>
+</tr>
+</tbody>
+</table>
+<h3 id="visualization">Visualization</h3>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Block</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ggplot</td>
+<td>Create scatter plots, bar charts, line graphs, histograms, and more</td>
+</tr>
+<tr class="even">
+<td>Theme</td>
+<td>Customize colors, fonts, and styling</td>
+</tr>
+<tr class="odd">
+<td>Facet</td>
+<td>Split a plot into panels by a categorical variable</td>
+</tr>
+<tr class="even">
+<td>Grid</td>
+<td>Arrange multiple plots into a single figure</td>
+</tr>
+</tbody>
+</table>
+<h2 id="working-with-multiple-inputs">Working with multiple inputs</h2>
+<p>Some blocks accept data from multiple sources:</p>
+<ul>
+<li><strong>Lookup &amp; Merge</strong> - Connect two data sources to combine them by matching columns</li>
+<li><strong>Stack Tables</strong> - Connect multiple sources to stack them vertically</li>
+<li><strong>Grid</strong> - Connect multiple plots to arrange them in a grid</li>
+</ul>
+<h2 id="tips">Tips</h2>
+<p><strong>Start simple.</strong> Begin with one data source and one transformation. Add complexity gradually.</p>
+<p><strong>Use previews.</strong> Each block shows its output - use this to verify each step works correctly.</p>
+<p><strong>Build incrementally.</strong> Add one block at a time and check the result before continuing.</p>
+<h2 id="block-reference">Block reference</h2>
+<p>For detailed documentation on each block, see:</p>
+<ul>
+<li>Data Transformation Blocks <a href="https://bristolmyerssquibb.github.io/blockr/showcase/dplyr.html"><code>vignette(&quot;blockr-dplyr-showcase&quot;, package = &quot;blockr.dplyr&quot;)</code></a></li>
+<li>Visualization Blocks <a href="https://bristolmyerssquibb.github.io/blockr/showcase/ggplot.html"><code>vignette(&quot;blockr-ggplot-showcase&quot;, package = &quot;blockr.ggplot&quot;)</code></a></li>
+<li>Import/Export Blocks <a href="https://bristolmyerssquibb.github.io/blockr/showcase/io.html"><code>vignette(&quot;blockr-io-showcase&quot;, package = &quot;blockr.io&quot;)</code></a></li>
+</ul>
+
+
+
+
+
+</body></html>
